@@ -52,6 +52,31 @@ func parseSince(value string, now time.Time) (time.Time, error) {
 	return now.Add(-ago), nil
 }
 
+// parseArgs parses flags wherever they sit among the positional arguments;
+// the flag package alone stops at the first positional one. On failure it
+// returns the exit code, 0 when the user asked for help.
+func (c *CLI) parseArgs(fs *flag.FlagSet, args []string, printUsage func(), helpCommand string) (positional []string, exitCode int, ok bool) {
+	fs.SetOutput(c.Stderr)
+	fs.Usage = func() {}
+
+	for {
+		if err := fs.Parse(args); err != nil {
+			if errors.Is(err, flag.ErrHelp) {
+				printUsage()
+				return nil, 0, false
+			}
+			fmt.Fprintf(c.Stderr, "Run '%s' for usage.\n", helpCommand)
+			return nil, 2, false
+		}
+		args = fs.Args()
+		if len(args) == 0 {
+			return positional, 0, true
+		}
+		positional = append(positional, args[0])
+		args = args[1:]
+	}
+}
+
 func (c *CLI) runStream(args []string) int {
 	if len(args) > 0 && isHelpArg(args[0]) {
 		c.printStreamUsage()

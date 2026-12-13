@@ -68,9 +68,6 @@ func (c *CLI) Run(args []string) int {
 		return c.runWhoami(args[1:])
 	}
 
-	if cmd == "raw" {
-		return c.runRaw(args[1:])
-	}
 	if cmd == "stream" {
 		return c.runStream(args[1:])
 	}
@@ -140,8 +137,6 @@ func (c *CLI) printUsage() {
 	fmt.Fprintln(c.Stdout, "  aperiodic login [--no-browser] [--name NAME] [--force]")
 	fmt.Fprintln(c.Stdout, "  aperiodic <metric> [flags]")
 	fmt.Fprintln(c.Stdout, "  aperiodic symbols [flags]")
-	fmt.Fprintln(c.Stdout, "  aperiodic raw <dataset> [flags]")
-	fmt.Fprintln(c.Stdout, "  aperiodic raw coverage [flags]")
 	fmt.Fprintln(c.Stdout, "  aperiodic stream <dataset> [flags]")
 	fmt.Fprintln(c.Stdout)
 	fmt.Fprintln(c.Stdout, "Metrics:")
@@ -170,7 +165,6 @@ func (c *CLI) printUsage() {
 	fmt.Fprintln(c.Stdout, "  logout   Revoke this machine's key and remove it")
 	fmt.Fprintln(c.Stdout, "  whoami   Show which key is in use and what the plan covers")
 	fmt.Fprintln(c.Stdout, "  symbols  List available symbols for an exchange")
-	fmt.Fprintln(c.Stdout, "  raw      Download raw trades, quotes and derivative ticks (Prime + Raw plan; see 'aperiodic raw help')")
 	fmt.Fprintln(c.Stdout, "  stream   Stream live rows over WebSocket as JSON lines (see 'aperiodic stream help')")
 	fmt.Fprintln(c.Stdout, "  help     Show this help")
 	fmt.Fprintln(c.Stdout)

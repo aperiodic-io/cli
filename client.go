@@ -25,9 +25,9 @@ type APIError struct {
 	Details    []string
 
 	// Code is the machine-readable reason some responses carry, e.g.
-	// "raw_not_in_plan" or "range_too_long" on raw data requests.
+	// "range_too_long".
 	Code string
-	// UpgradeURL accompanies a "raw_not_in_plan" refusal.
+	// UpgradeURL accompanies a refusal for a dataset the plan lacks.
 	UpgradeURL string
 }
 
@@ -83,7 +83,7 @@ func (c *AperiodicClient) handleAPIError(resp *http.Response) error {
 	case http.StatusUnauthorized:
 		apiErr.Message = "Unauthorized"
 	case http.StatusForbidden:
-		// A 403 can carry a reason (e.g. raw_not_in_plan); keep it.
+		// A 403 can carry a reason (e.g. range_too_long); keep it.
 		apiErr.Message = "Forbidden"
 		var errResp APIErrorResponse
 		if err := json.NewDecoder(resp.Body).Decode(&errResp); err == nil {
