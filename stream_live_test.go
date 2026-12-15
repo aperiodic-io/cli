@@ -12,6 +12,8 @@ import (
 	"testing"
 )
 
+const streamTestSymbol = "perpetual-BTC-USDT:USDT"
+
 // useLiveStream points a test at the live stream: production, unless
 // APERIODIC_STREAM_URL names another (CI sets staging before a release).
 func useLiveStream(t *testing.T) {
@@ -59,7 +61,7 @@ func TestCLI_Stream_Live_OHLCVRowArrives(t *testing.T) {
 		"stream", "ohlcv",
 		"--exchange", "binance-futures",
 		"--interval", "1m",
-		"--symbols", rawTestSymbol,
+		"--symbols", streamTestSymbol,
 		"--count", "1",
 		"--duration", "150s",
 	)
@@ -80,9 +82,9 @@ func TestCLI_Stream_Live_OHLCVRowArrives(t *testing.T) {
 		if err := json.Unmarshal(line.Data, &data); err != nil {
 			t.Fatalf("row data is not an object: %s", line.Data)
 		}
-		if !line.Snapshot && line.Channel == "ohlcv.binance-futures.1m" && data.Symbol == rawTestSymbol {
+		if !line.Snapshot && line.Channel == "ohlcv.binance-futures.1m" && data.Symbol == streamTestSymbol {
 			return
 		}
 	}
-	t.Fatalf("expected a live %s row within 150s, got:\n%s", rawTestSymbol, stdout)
+	t.Fatalf("expected a live %s row within 150s, got:\n%s", streamTestSymbol, stdout)
 }
